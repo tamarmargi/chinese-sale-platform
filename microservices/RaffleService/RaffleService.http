@@ -1,0 +1,6 @@
+@RaffleService_HostAddress = http://localhost:5235
+
+GET {{RaffleService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

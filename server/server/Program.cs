@@ -131,6 +131,8 @@ builder.Services.AddControllers()
     });
 
     builder.Services.AddAuthorization();
+        // 8. Health Checks
+    builder.Services.AddHealthChecks();
 
     // --- Build Application ---
     var app = builder.Build();
@@ -155,7 +157,7 @@ builder.Services.AddControllers()
     // ����: ���� ����� ��� ������
     app.UseAuthentication();
     app.UseAuthorization();
-
+    app.MapHealthChecks("/health");
     app.MapControllers();
 
     Log.Information("Store API is now running");
